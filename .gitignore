@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+.vercel/
+ai-wrapped-output/
+ai-wrapped-*.json
+ai-wrapped-*.html

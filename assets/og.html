@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@700&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#161412;color:#F3EEE3;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.k{position:absolute;left:76px;top:70px;font:700 22px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.t{position:absolute;left:72px;top:112px;font-weight:800;font-size:112px;line-height:.92;letter-spacing:-.03em;font-variation-settings:"wdth" 88}
+.t span{color:#C8F43A}
+.pills{position:absolute;left:76px;bottom:118px;display:flex;flex-wrap:wrap;gap:12px;max-width:600px}
+.pills b{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:99px;background:rgba(243,238,227,.1);font:700 21px/1 "JetBrains Mono",monospace}
+.pills i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.s{position:absolute;left:78px;bottom:66px;font:700 22px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.c{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.ring{position:absolute;left:662px;top:40px;width:560px;height:560px}
+.play{position:absolute;left:908px;top:286px;width:68px;height:68px;border-radius:50%;background:#161412;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(243,238,227,.9)}
+.grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head>
+<body>
+  __CIRCLES__
+  <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+    <text fill="#F3EEE3" fill-opacity=".55" style="font:800 7.6px 'Bricolage Grotesque';letter-spacing:1.6px;text-transform:uppercase"><textPath href="#cp">ai wrapped __YEAR__ &#183; your year with ai &#183; ai wrapped __YEAR__ &#183; your year with ai &#183;</textPath></text></svg>
+  <div class="play"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#F3EEE3"/></svg></div>
+  <div class="k">__KICKER__</div>
+  <div class="t"><span>__YEAR__</span><br>AI Wrapped</div>
+  <div class="pills">__PILLS__</div>
+  <div class="s">__STATS__</div>
+  <div class="grain"></div>
+</body></html>
