@@ -6,7 +6,7 @@ export const MINUTES = 367 * 1440;        // one slot per minute of the year
 
 // The AIs this can read, and how each one looks on the page. Colors only, never logos.
 export const AIS = {
-  claude:      { name: 'Claude',      maker: 'Anthropic',   color: '#E2653A', fg: '#161412' },
+  claude:      { name: 'Claude Code', maker: 'Anthropic',   color: '#E2653A', fg: '#161412' },
   codex:       { name: 'Codex',       maker: 'OpenAI',      color: '#C8F43A', fg: '#161412' },
   antigravity: { name: 'Antigravity', maker: 'Google',      color: '#55C6F5', fg: '#161412' },
   kimi:        { name: 'Kimi',        maker: 'Moonshot AI', color: '#6C4BFF', fg: '#FFF8EE' },

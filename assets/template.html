@@ -170,7 +170,7 @@ const DEMO = {"year":2026,"name":"Alex","coverage":{"firstDay":"2026-01-06","las
 
 Object.assign(DEMO, {
   ais: [{key:'codex',name:'Codex',maker:'OpenAI',color:'#C8F43A',fg:'#161412',hours:402,sessions:520,jobs:90,prompts:5100,share:.52,firstDay:'2026-02-02'},
-        {key:'claude',name:'Claude',maker:'Anthropic',color:'#E2653A',fg:'#161412',hours:301,sessions:410,jobs:60,prompts:4100,share:.39,firstDay:'2026-01-06'},
+        {key:'claude',name:'Claude Code',maker:'Anthropic',color:'#E2653A',fg:'#161412',hours:301,sessions:410,jobs:60,prompts:4100,share:.39,firstDay:'2026-01-06'},
         {key:'antigravity',name:'Antigravity',maker:'Google',color:'#55C6F5',fg:'#161412',hours:44,sessions:40,jobs:0,prompts:200,share:.06,firstDay:'2026-09-01'},
         {key:'kimi',name:'Kimi',maker:'Moonshot AI',color:'#6C4BFF',fg:'#FFF8EE',hours:21,sessions:12,jobs:0,prompts:31,share:.03,firstDay:'2026-10-11'},
         {key:'grok',name:'Grok Bot',maker:'xAI',color:'#A9B4C8',fg:'#161412',hours:14,sessions:60,jobs:0,prompts:240,share:.02,firstDay:'2026-10-08',recentOnly:true}],
@@ -370,7 +370,7 @@ const Music = (() => {
 
 /* ============================== AIs ============================== */
 const AIK = Object.fromEntries((D.ais || []).map(a => [a.key, a]));
-const AIFALL = { claude: ['#E2653A', '#161412', 'Claude'], codex: ['#C8F43A', '#161412', 'Codex'], antigravity: ['#55C6F5', '#161412', 'Antigravity'],
+const AIFALL = { claude: ['#E2653A', '#161412', 'Claude Code'], codex: ['#C8F43A', '#161412', 'Codex'], antigravity: ['#55C6F5', '#161412', 'Antigravity'],
   kimi: ['#6C4BFF', '#FFF8EE', 'Kimi'], muse: ['#FF7AB8', '#161412', 'Muse'], chatgpt: ['#A3F0C4', '#161412', 'ChatGPT'], grok: ['#F3EEE3', '#161412', 'Grok'], perplexity: ['#0F3B2D', '#A3F0C4', 'Perplexity'] };
 const aiColor = k => AIK[k]?.color || AIFALL[k]?.[0] || '#F3EEE3';
 const aiFg = k => AIK[k]?.fg || AIFALL[k]?.[1] || '#161412';
@@ -530,17 +530,17 @@ add({ id: 'hours', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () 
 // 9-10. Top AI
 if (TOPAI && LINEUP.length > 1) {
   add({ id: 'ai-tease', theme: 'night', dur: 3800, energy: 2, cue: 'riser', html: () => `
-    ${shapes(LINEUP.slice(0, 5).map((a, i) => ({ k: 'ring', x: 8 + i * 6, y: 26 + i * 5, w: 84 - i * 12, c: a.color, t: 8 + i * 2, o: .75 })))}
-    <div class="content" style="justify-content:center;text-align:center">
+    ${shapes(LINEUP.slice(0, 5).map((a, i) => ({ k: 'ring', x: 8 + i * 6, y: 26 + i * 5, w: 84 - i * 12, c: a.color, t: 8 + i * 2, o: .32 })))}
+    <div class="content" style="justify-content:center;text-align:center;text-shadow:0 .4cqw 3cqw rgba(26,18,64,.95)">
       <div class="h2 a" style="--d:.1s">Out of every AI you worked with,</div>
-      <div class="h2 a mt2" style="--d:1.2s;color:#FF7AB8">one got more of your time than the rest.</div>
+      <div class="h2 a mt2" style="--d:1.2s"><span style="background:#FF7AB8;color:#1A1240;padding:0 1.6cqw;border-radius:1.6cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone">One</span> got more of your time than the rest.</div>
     </div>` });
   const rest = LINEUP.slice(1, 6);
   const maxS = TOPAI.share || 1;
   add({ id: 'top-ai', theme: 'ai_' + TOPAI.key, dur: 9500, energy: 4, cue: 'impact', html: () => `
     ${shapes([LOGOS[TOPAI.key] ? {k:'logo',ai:TOPAI.key,x:44,y:5,w:64,c:TOPAI.fg,t:26,r:8,o:.13} : {k:'star',x:46,y:4,w:66,c:'#FFFFFF',t:26,r:120,o:.45},{k:'circle',x:-16,y:44,w:34,c:'#161412',o:.85}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Your top AI</div>
+      <div class="kicker a" style="--d:.1s">Your top AI tool</div>
       <div class="big pop" style="--d:.25s;font-size:${bigSize(TOPAI.name, 34)}cqw;margin-top:4cqw">${esc(TOPAI.name)}</div>
       <div class="h3 a mt2" style="--d:.8s">${pct(TOPAI.share)} of your AI time. ${hrs(TOPAI.hours)} hours across ${plural(TOPAI.sessions, 'chat')}, starting ${dateLong(TOPAI.firstDay)}.</div>
       <div class="spacer"></div>
