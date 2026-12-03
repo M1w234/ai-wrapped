@@ -174,18 +174,19 @@ Object.assign(DEMO, {
   ais: [{key:'codex',name:'Codex',maker:'OpenAI',color:'#C8F43A',fg:'#161412',hours:402,sessions:520,jobs:90,prompts:5100,share:.52,firstDay:'2026-02-02'},
         {key:'claude',name:'Claude',maker:'Anthropic',color:'#E2653A',fg:'#161412',hours:301,sessions:410,jobs:60,prompts:4100,share:.39,firstDay:'2026-01-06'},
         {key:'antigravity',name:'Antigravity',maker:'Google',color:'#55C6F5',fg:'#161412',hours:44,sessions:40,jobs:0,prompts:200,share:.06,firstDay:'2026-09-01'},
-        {key:'kimi',name:'Kimi',maker:'Moonshot AI',color:'#6C4BFF',fg:'#FFF8EE',hours:21,sessions:12,jobs:0,prompts:31,share:.03,firstDay:'2026-10-11'}],
-  cloudOnly: [{key:'grok',name:'Grok Bot'},{key:'perplexity',name:'Perplexity'}],
-  months: [0,1,2,3,4,5,6,7,8,9,10].map(m => ({ m, by: { claude: 20 + m * 3, codex: m > 0 ? 10 + m * 6 : 0, antigravity: m > 7 ? 8 : 0, kimi: m > 8 ? 5 : 0 }, top: m < 4 ? 'claude' : 'codex', total: 30 + m * 9 })),
+        {key:'kimi',name:'Kimi',maker:'Moonshot AI',color:'#6C4BFF',fg:'#FFF8EE',hours:21,sessions:12,jobs:0,prompts:31,share:.03,firstDay:'2026-10-11'},
+        {key:'grok',name:'Grok Bot',maker:'xAI',color:'#A9B4C8',fg:'#161412',hours:14,sessions:60,jobs:0,prompts:240,share:.02,firstDay:'2026-10-08',recentOnly:true}],
+  cloudOnly: [{key:'chatgpt',name:'ChatGPT'},{key:'perplexity',name:'Perplexity'}],
+  months: [0,1,2,3,4,5,6,7,8,9,10].map(m => ({ m, by: { claude: 20 + m * 3, codex: m > 0 ? 10 + m * 6 : 0, antigravity: m > 7 ? 8 : 0, kimi: m > 8 ? 5 : 0, grok: m > 8 ? 4 : 0 }, top: m < 4 ? 'claude' : 'codex', total: 30 + m * 9 })),
   hourTop: Array.from({ length: 24 }, (_, h) => h < 8 ? 'claude' : 'codex'),
-  multi: { days2: 96, days3: 14, max: { date: '2026-10-14', ais: ['codex', 'claude', 'antigravity', 'kimi'] } },
+  multi: { days2: 96, days3: 14, max: { date: '2026-10-14', ais: ['codex', 'claude', 'antigravity', 'kimi', 'grok'] } },
   apps: [{name:'Codex app',hours:380,sessions:480,ais:['codex']},{name:'Claude desktop app',hours:260,sessions:300,ais:['claude']},{name:'T3 Code',hours:90,sessions:150,ais:['claude','codex']},{name:'Antigravity',hours:44,sessions:40,ais:['antigravity']}],
   machines: [{label:'This Mac',hours:610,sessions:880},{label:'Mac Studio',hours:120,sessions:230}],
   handoffs: { claudeCalledCodex: 140, toCodex: 90, toClaude: 60, toMuse: 0, codexCalledClaude: 4 },
 });
 DEMO.models = [{name:'Opus 5.5',ai:'claude',share:.38},{name:'GPT-6.1 Sol',ai:'codex',share:.24},{name:'GPT-6 Astra',ai:'codex',share:.14},{name:'Gemini 4 Neon',ai:'antigravity',share:.05},{name:'Kimi K3.1 Pro',ai:'kimi',share:.03}];
 DEMO.projects = DEMO.projects.map((p, i) => ({ ...p, ais: i ? ['codex'] : ['claude', 'codex', 'kimi'] }));
-DEMO.totals.aiCount = 4;
+DEMO.totals.aiCount = 5;
 DEMO.value = { usd: 41200, claudeUsd: 18420, codexUsd: 22780, perActiveDay: 192.5, topPct: 2 };
 
 const raw = document.getElementById('wrapped-data').textContent.trim();
@@ -369,6 +370,7 @@ if (LINEUP.length) {
           <div style="display:flex;justify-content:space-between;font:700 2.5cqw/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.8"><span>${esc(a.maker)}</span><span>#${i + 1}</span></div>
           <div style="font-weight:800;font-size:${a.name.length > 9 ? 7 : 8.4}cqw;line-height:.95;letter-spacing:-.03em;margin-top:2cqw">${esc(a.name)}</div>
           <div class="spacer"></div>
+          ${a.recentOnly ? '<div style="font:700 2.3cqw/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:.8cqw">Recent chats only</div>' : ''}
           <div style="font:700 3cqw/1.2 var(--mono)">${a.hours >= 1 ? `${hrs(a.hours)} hours` : a.sessions ? plural(a.sessions, 'session') : plural(a.jobs, 'job')}${a.hours >= 1 && a.prompts ? ` &#183; ${short(a.prompts)} prompts` : !a.prompts && a.jobs ? ' handed off by other AIs' : ''}</div>
         </div>`).join('')}</div>
       <div class="spacer"></div>
@@ -521,8 +523,9 @@ if ((D.multi?.days2 || 0) >= 3 && D.multi.max) {
       <div class="kicker a" style="--d:.1s">Crossovers</div>
       <div class="h1 a mt1" style="--d:.2s">On <span style="color:#C8F43A" data-count="${D.multi.days2}">0</span> days you used two or more AIs.</div>
       <div class="a mt3" style="--d:.8s;position:relative;height:46cqw">${mx.ais.map((k, i) => {
-        const n = mx.ais.length, ang = (i / n) * Math.PI * 2 - Math.PI / 2, r = n > 1 ? 11 : 0;
-        return `<div class="pop" style="--d:${1 + i * .18}s;position:absolute;left:${42 + Math.cos(ang) * r - 14}cqw;top:${23 + Math.sin(ang) * r - 14}cqw;width:28cqw;height:28cqw;border-radius:50%;background:${aiColor(k)};mix-blend-mode:screen;opacity:.92;display:grid;place-items:center;color:${aiFg(k)};font-weight:800;font-size:3.6cqw;text-align:center"><span style="transform:translate(${Math.cos(ang) * 4}cqw,${Math.sin(ang) * 4}cqw)">${esc(aiName(k))}</span></div>`; }).join('')}</div>
+        // More AIs: spread the circles wider, shrink them, and push each name further out of the overlap.
+        const n = mx.ais.length, ang = (i / n) * Math.PI * 2 - Math.PI / 2, r = n < 2 ? 0 : n < 5 ? 11 : 14.5, sz = n < 5 ? 28 : 24, lo = n < 5 ? 4 : 2.6;
+        return `<div class="pop" style="--d:${1 + i * .18}s;position:absolute;left:${42 + Math.cos(ang) * r - sz / 2}cqw;top:${23 + Math.sin(ang) * r - sz / 2}cqw;width:${sz}cqw;height:${sz}cqw;border-radius:50%;background:${aiColor(k)};mix-blend-mode:screen;opacity:.92;display:grid;place-items:center;color:${aiFg(k)};font-weight:800;font-size:${n < 5 ? 3.6 : 2.9}cqw;line-height:1;text-align:center"><span style="transform:translate(${Math.cos(ang) * lo}cqw,${Math.sin(ang) * lo}cqw)">${esc(aiName(k))}</span></div>`; }).join('')}</div>
       <div class="spacer"></div>
       <div class="h3 a" style="--d:1.9s">Your busiest crossover: ${dateLong(mx.date)}, with ${esc(andList(mx.ais.map(aiName)))}.</div>
       ${D.multi.days3 ? `<div class="body a mt2" style="--d:2.3s">${plural(D.multi.days3, 'day')} had three or more AIs at work.</div>` : ''}

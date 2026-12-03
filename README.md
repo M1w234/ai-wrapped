@@ -2,7 +2,7 @@
 
 Your year with every AI you use, told like Spotify Wrapped. Type `/ai-wrapped` in Claude Code (or ask Codex for your AI Wrapped), and it turns the history already on your computer into a story: your AI lineup, your top AI, month by month, your top model across all of them, the days you used several at once, the jobs your AIs handed each other, your AI clock, the receipts, and your AI personality, with its own music and a share card at the end.
 
-It reads Claude Code, Codex, Antigravity, Kimi Code and Muse (through T3 Code), plus claude.ai and ChatGPT exports if you have them. If you run AI work on more than one Mac, it can read those too.
+It reads Claude Code, Codex, Antigravity, Kimi Code, Grok Bot and Muse (through T3 Code), plus claude.ai and ChatGPT exports if you have them. If you run AI work on more than one Mac, it can read those too.
 
 An unofficial fan project, built on Nate Herk's [Claude Wrapped](https://github.com/nateherkai/claude-wrapped). Not affiliated with Anthropic, OpenAI, Google, Moonshot AI, xAI, Meta or Spotify.
 
@@ -36,11 +36,12 @@ At the end you get your AI personality and a 1080x1920 share card in four colors
 | Codex (CLI and app) | `~/.codex/state_5.sqlite`, `~/.codex/thread_history_1.sqlite` |
 | Antigravity (IDE and CLI) | `~/.gemini/antigravity`, `~/.gemini/antigravity-cli` |
 | Kimi Code | `~/.kimi-code/sessions` |
+| Grok Bot | the app's local chat cache in `~/Library/Application Support/Grok Bot` (recent messages only) |
 | Muse | T3 Code's `~/.t3/userdata/statev2.sqlite` |
 | Claude app chats | a claude.ai export zip you point it at |
 | ChatGPT | a ChatGPT export zip you point it at |
 
-T3 Code shows up as an app, not a separate AI: its Claude and Codex chats are already in those tools' own history, so nothing is counted twice. Apps that keep history only in their own cloud (Grok, ChatGPT, Perplexity) are named on the lineup slide when they're installed, with no numbers.
+T3 Code shows up as an app, not a separate AI: its Claude and Codex chats are already in those tools' own history, so nothing is counted twice. Grok Bot keeps only about the last 200 messages of each chat on your computer, so its card says "Recent chats only" and its numbers are a floor. Apps that keep history only in their own cloud (the Grok app, ChatGPT, Perplexity) are named on the lineup slide when they're installed, with no numbers.
 
 Jobs that a script or another AI started (for example `claude -p` from Codex, or `codex exec` from Claude) count toward tokens, tools and the "AIs hiring AIs" slide, but not toward your own prompts or hours.
 
@@ -128,7 +129,7 @@ Everything runs on your own computers and nothing is uploaded. The page shows yo
 
 - **Hours** are the wall-clock minutes with any of your AI sessions active. Gaps over 10 minutes are cut, and two AIs running in the same minute count once.
 - **Top model** is by time, because every AI reports time the same way.
-- **API value** prices Claude at Anthropic's list prices on exact token counts, and Codex at OpenAI's list prices. Antigravity and Kimi aren't priced. Prices live in `scripts/wrapped.mjs` (Claude) and `scripts/sources/codex.mjs` (Codex) if you want to update them.
+- **API value** prices Claude at Anthropic's list prices on exact token counts, and Codex at OpenAI's list prices. Antigravity, Kimi and Grok Bot aren't priced. Prices live in `scripts/wrapped.mjs` (Claude) and `scripts/sources/codex.mjs` (Codex) if you want to update them.
 - **Top %** is a rough guess at where your Claude spend per day ranks, using Claude Wrapped's original curve. It looks at Claude only.
 
 ## Want a full year next time?

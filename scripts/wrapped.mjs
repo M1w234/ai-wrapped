@@ -143,7 +143,7 @@ const cloudOnly = [
   { key: 'chatgpt', name: 'ChatGPT', app: ['ChatGPT.app', 'ChatGPT Classic.app'] },
   { key: 'perplexity', name: 'Perplexity', app: ['Perplexity.app'] },
   { key: 'muse', name: 'Muse app', app: ['Muse.app'] },
-].filter(c => has(c.app) && !(c.key === 'chatgpt' && aiByKey.chatgpt)).map(c => ({ ...c, ...AIS[c.key], name: c.name, inLineup: !!aiByKey[c.key] }));
+].filter(c => has(c.app) && !((c.key === 'chatgpt' || c.key === 'grok') && aiByKey[c.key])).map(c => ({ ...c, ...AIS[c.key], name: c.name, inLineup: !!aiByKey[c.key] }));
 
 // ---------- models: across every AI, by time spent ----------
 function prettyModel(id) {

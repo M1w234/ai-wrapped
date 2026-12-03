@@ -15,12 +15,13 @@ import { scanCodex, codexIds } from './sources/codex.mjs';
 import { scanAntigravity, antigravityIds } from './sources/antigravity.mjs';
 import { scanKimi, kimiIds } from './sources/kimi.mjs';
 import { scanT3, t3Ids } from './sources/t3.mjs';
+import { scanGrokBot, grokBotIds } from './sources/grokbot.mjs';
 
 // Every session id on this computer, so another computer can skip sessions already counted here.
 export function listIds({ home = os.homedir(), year }) {
   return [
     ...claudeIds(home, year), ...codexIds(path.join(home, '.codex'), year), ...codexIds(path.join(home, '.codex-kimi'), year),
-    ...antigravityIds(home), ...kimiIds(home), ...t3Ids(home),
+    ...antigravityIds(home), ...kimiIds(home), ...t3Ids(home), ...grokBotIds(home),
   ];
 }
 
@@ -45,6 +46,7 @@ export async function collectAll({ home = os.homedir(), year, skip = [], log = (
   await step('Antigravity', () => scanAntigravity({ home, year, skip, log }));
   await step('Kimi Code', () => scanKimi({ home, year, skip, log }));
   await step('T3 Code', () => scanT3({ home, year, skip, log }));
+  await step('Grok Bot', () => scanGrokBot({ home, year, skip, log }));
   return all;
 }
 

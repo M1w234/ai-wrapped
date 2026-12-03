@@ -12,7 +12,7 @@ export const AIS = {
   kimi:        { name: 'Kimi',        maker: 'Moonshot AI', color: '#6C4BFF', fg: '#FFF8EE' },
   muse:        { name: 'Muse',        maker: 'Meta',        color: '#FF7AB8', fg: '#161412' },
   chatgpt:     { name: 'ChatGPT',     maker: 'OpenAI',      color: '#A3F0C4', fg: '#161412' },
-  grok:        { name: 'Grok',        maker: 'xAI',         color: '#F3EEE3', fg: '#161412' },
+  grok:        { name: 'Grok Bot',    maker: 'xAI',         color: '#A9B4C8', fg: '#161412', recentOnly: true },
   perplexity:  { name: 'Perplexity',  maker: 'Perplexity',  color: '#0F3B2D', fg: '#A3F0C4' },
 };
 

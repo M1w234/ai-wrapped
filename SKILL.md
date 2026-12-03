@@ -1,6 +1,6 @@
 ---
 name: ai-wrapped
-description: Use when someone says "ai wrapped", "/ai-wrapped", "my AI Wrapped", "my year with AI", "Claude Wrapped" for all my AIs, or asks for a Spotify Wrapped style recap of how they used Claude, Codex, Antigravity, Kimi, Muse or other AI tools. Reads the local history of every AI it knows on this computer (and on other Macs named in ~/.ai-wrapped.json, over SSH), plus optional claude.ai or ChatGPT exports, then builds a Wrapped-style story page with music, a quiz, an AI lineup, top AI and model reveals, an AI personality and a 1080x1920 share card. Nothing is uploaded.
+description: Use when someone says "ai wrapped", "/ai-wrapped", "my AI Wrapped", "my year with AI", "Claude Wrapped" for all my AIs, or asks for a Spotify Wrapped style recap of how they used Claude, Codex, Antigravity, Kimi, Grok Bot, Muse or other AI tools. Reads the local history of every AI it knows on this computer (and on other Macs named in ~/.ai-wrapped.json, over SSH), plus optional claude.ai or ChatGPT exports, then builds a Wrapped-style story page with music, a quiz, an AI lineup, top AI and model reveals, an AI personality and a 1080x1920 share card. Nothing is uploaded.
 argument-hint: [--year 2026] [--name Alex] [--remote host=Label] [--chat <claude.ai export>] [--chatgpt <ChatGPT export>] [--local-only]
 ---
 
@@ -16,11 +16,12 @@ One command turns a person's AI history into a Spotify Wrapped style story: abou
 | Codex | `~/.codex/state_5.sqlite`, `~/.codex/thread_history_1.sqlite` | the same, from Codex's own databases |
 | Kimi | `~/.kimi-code/sessions/**/wire.jsonl`, `~/.codex-kimi` | prompts, hours, models, tokens |
 | Antigravity | `~/.gemini/antigravity{,-cli}/conversations/*.db` | prompts, hours, Gemini/Claude model names |
+| Grok Bot | `~/Library/Application Support/Grok Bot/sand-client-persistence` (the app's local cache: about the last 200 entries per chat) | prompts, hours, days; a floor, marked "Recent chats only" |
 | Muse | T3 Code's `~/.t3/userdata/statev2.sqlite` | jobs other AIs sent it |
 | Claude app chats | `--chat <claude.ai export zip>` | chats, artifacts |
 | ChatGPT | `--chatgpt <ChatGPT export zip>` | chats, models |
 
-T3 Code is counted as an app, not an AI: its Claude and Codex chats are already in those tools' logs, tagged "T3 Code", so nothing is counted twice. Apps whose history lives only in their own cloud (Grok, ChatGPT, Perplexity, the Muse app) are named on the lineup slide with no numbers.
+T3 Code is counted as an app, not an AI: its Claude and Codex chats are already in those tools' logs, tagged "T3 Code", so nothing is counted twice. Apps whose history lives only in their own cloud (the Grok app, ChatGPT, Perplexity, the Muse app) are named on the lineup slide with no numbers.
 
 Jobs that a script or another AI started (Claude `sdk-*` sessions, `codex exec` and MCP threads, agent-created T3 threads) add to tokens, tools and the "AIs hiring AIs" slide, but never to the person's prompts, hours or receipts.
 
@@ -59,7 +60,7 @@ Everything runs on the person's own computers. The page shows their first prompt
 
 - Hours are wall-clock minutes with any of your own AI sessions active, gaps over 10 minutes cut, side-by-side sessions counted once. Codex turns count in full because Codex is working the whole time.
 - Model share is by session time, because every AI reports it the same way.
-- Dollar value covers Claude (Anthropic list prices on exact token counts) and Codex (OpenAI list prices from developers.openai.com/api/docs/pricing, read 12/3/26, in `sources/codex.mjs`). Codex keeps one token total per chat, so the total is split into new, cached and output tokens using the split measured from the newest ~1.5 GB of Codex's detailed logs. Automatic-review tokens and models with no public price stay unpriced; Antigravity and Kimi aren't priced. "Top %" still compares Claude usage only, against Anthropic's benchmark.
+- Dollar value covers Claude (Anthropic list prices on exact token counts) and Codex (OpenAI list prices from developers.openai.com/api/docs/pricing, read 12/3/26, in `sources/codex.mjs`). Codex keeps one token total per chat, so the total is split into new, cached and output tokens using the split measured from the newest ~1.5 GB of Codex's detailed logs. Automatic-review tokens and models with no public price stay unpriced; Antigravity, Kimi and Grok Bot aren't priced. "Top %" is a rough guess from Claude spend per day, using Claude Wrapped's original curve.
 - "Codex called Claude" counts Codex commands that start a one-shot Claude job (`claude -p`, the `claude-p` wrapper, or scripts passing `['claude','-p']`). "Claude called Codex" counts Claude's `codex exec` commands and Codex MCP calls.
 - Codex re-imported some old history in bulk with an import-day timestamp; prompts in bursts over 5 a minute are dropped as imports. Usage monitors that type `/usage` or `/status` into Claude aren't counted as prompts.
 
