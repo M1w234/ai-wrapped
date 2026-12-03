@@ -1016,6 +1016,12 @@ const Player = (() => {
   host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg}">${s.html()}</section>`).join('');
   barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join('');
   const slides = [...host.children], fills = [...barsEl.querySelectorAll('i')];
+  // Reading time: wordy slides stay up a little longer, sparse ones move on a little sooner. Each slide's
+  // timing is averaged with an estimate from its word count (about 6 words a second after the animation),
+  // kept between 5.5 and 12.5 seconds. Slides that wait for a tap, and the build-up slides timed to the music, keep theirs.
+  S.forEach((s, i) => { if (!s.dur || s.cue === 'riser') return;
+    const words = (slides[i].innerText || slides[i].textContent || '').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
+    s.dur = Math.round(Math.min(12500, Math.max(5500, (s.dur + 2200 + words * 160) / 2)) / 100) * 100; });
 
   function countUp(el) {
     el.querySelectorAll('[data-count]').forEach(n => { const to = +n.dataset.count || 0; const delay = parseFloat(getComputedStyle(n).animationDelay) || parseFloat(getComputedStyle(n.closest('.a,.pop') || n).animationDelay) || 0;
