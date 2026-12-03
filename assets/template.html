@@ -324,6 +324,7 @@ for (const a of D.ais || []) P['ai_' + a.key] = { bg: a.color, fg: a.fg, ac: a.f
 const LINEUP = (D.ais || []);
 const TOPAI = LINEUP[0] || null;
 const hrs = h => h >= 10 ? fmt(h) : String(Math.round(h * 10) / 10);
+const projHours = h => (h >= 1.5 ? `${fmt(h)} hours` : h >= 0.5 ? '1 hour' : 'under an hour');
 
 /* ============================== slides ============================== */
 const S = [];
@@ -484,7 +485,7 @@ if (TOPAI && LINEUP.length > 1) {
       <div class="h3 a mt2" style="--d:.8s">${pct(TOPAI.share)} of your AI time. ${hrs(TOPAI.hours)} hours across ${plural(TOPAI.sessions, 'chat')}, starting ${dateLong(TOPAI.firstDay)}.</div>
       <div class="spacer"></div>
       <div class="kicker a" style="--d:1.4s">The rest of your lineup</div>
-      <div class="rank mt1">${rest.map((a, i) => `<div class="barrow a" style="--d:${1.5 + i*.15}s"><span class="lab">${i+2}. ${esc(a.name)}</span><span class="track" style="background:rgba(22,20,18,.12)"><span class="fill" data-w="${Math.max(3, a.share / maxS * 100)}" style="background:${a.color};box-shadow:inset 0 0 0 .5cqw rgba(22,20,18,.35)"></span></span><span class="val">${a.hours >= 1 ? hrs(a.hours) + 'h' : a.jobs ? plural(a.jobs, 'job') : '<1h'}</span></div>`).join('')}</div>
+      <div class="rank mt1">${rest.map((a, i) => `<div class="barrow a" style="--d:${1.5 + i*.15}s"><span class="lab">${i+2}. ${esc(a.name)}</span><span class="track" style="background:rgba(22,20,18,.12)"><span class="fill" data-w="${Math.max(3, a.share / maxS * 100)}" style="background:${a.color};box-shadow:inset 0 0 0 .5cqw rgba(22,20,18,.35)"></span></span><span class="val">${a.hours >= 1 ? hrs(a.hours) + 'h' : a.sessions ? plural(a.sessions, 'chat') : a.jobs ? plural(a.jobs, 'job') : '<1h'}</span></div>`).join('')}</div>
     </div>` });
 }
 
@@ -560,9 +561,9 @@ if ((D.projects || []).length > 1) {
       <div class="h2 a mt1" style="--d:.2s">The places you kept coming back to.</div>
       <div class="hero1 a mt3" style="--d:.5s;background:#161412;color:#F3EEE3">
         <div class="disc" style="background:#E2653A;color:#161412">1</div>
-        <div style="min-width:0"><div class="h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p1.name)}</div><div class="small" style="opacity:.85;display:flex;gap:1.4cqw;align-items:center;flex-wrap:wrap">${fmt(p1.hours)} hours &#183; ${dots(p1.ais)}</div></div>
+        <div style="min-width:0"><div class="h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p1.name)}</div><div class="small" style="opacity:.85;display:flex;gap:1.4cqw;align-items:center;flex-wrap:wrap">${projHours(p1.hours)} &#183; ${dots(p1.ais)}</div></div>
       </div>
-      <div class="rank">${rest.map((p, i) => `<div class="row slideL" style="--d:${.9 + i*.15}s"><span class="n">${i+2}</span><span class="t"><b>${esc(p.name)}</b><small style="display:flex;gap:1.2cqw;align-items:center">${fmt(p.hours)} hours &#183; ${dots(p.ais)}</small></span></div>`).join('')}</div>
+      <div class="rank">${rest.map((p, i) => `<div class="row slideL" style="--d:${.9 + i*.15}s"><span class="n">${i+2}</span><span class="t"><b>${esc(p.name)}</b><small style="display:flex;gap:1.2cqw;align-items:center">${projHours(p.hours)} &#183; ${dots(p.ais)}</small></span></div>`).join('')}</div>
       <div class="spacer"></div>
       ${(D.projects || []).some(p => (p.ais || []).length > 1) ? `<div class="small a" style="--d:1.8s">Dots show which AIs worked on each project.</div>` : ''}
     </div>` });
@@ -752,13 +753,13 @@ if (D.biggestDay) {
       <div class="kicker a" style="--d:.1s">Your biggest day</div>
       <div class="h1 a mt1" style="--d:.2s">${dateLong(b.date)} was a big one.</div>
       <div class="tiles mt3">
-        <div class="tile pop" style="--d:.7s;background:#161412;color:#FFF6EA"><b data-count="${b.prompts}">0</b><span>prompts</span></div>
-        <div class="tile pop" style="--d:.85s;background:#FFF6EA;color:#161412"><b>${fmt(b.sessions)}</b><span>${sessWord}</span></div>
+        <div class="tile pop" style="--d:.7s;background:#161412;color:#FFF6EA"><b data-count="${b.prompts}">0</b><span>${b.prompts === 1 ? 'prompt' : 'prompts'}</span></div>
+        <div class="tile pop" style="--d:.85s;background:#FFF6EA;color:#161412"><b>${fmt(b.sessions)}</b><span>${b.sessions === 1 ? 'session' : sessWord}</span></div>
         ${b.claudeHours ? `<div class="tile pop" style="--d:1s;background:#FFF6EA;color:#161412"><b>${b.claudeHours}</b><span>hours of AI work${b.hours && b.claudeHours > b.hours * 1.2 ? ' in ' + b.hours + ' real hours' : ''}</span></div>` : ''}
         <div class="tile pop" style="--d:1.15s;background:#161412;color:#FFF6EA"><b>${DAYS[dt(b.date).getDay()].slice(0,3)}</b><span>${DAYS[dt(b.date).getDay()]}, ${dateLong(b.date)}</span>${(b.ais || []).length ? `<em style="display:flex;gap:1cqw;opacity:1">${b.ais.map(k => dot(k, 3)).join('')}</em>` : ''}</div>
       </div>
       <div class="spacer"></div>
-      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">Your longest session ran ${lsTxt}${ls.ai ? ' with ' + esc(aiName(ls.ai)) : ''}${ls.project ? ' in ' + esc(ls.project) : ''}.</div>` : ''}
+      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">Your longest session ran ${lsTxt}${ls.ai ? ' with ' + esc(aiName(ls.ai)) : ''}${ls.project && !(ls.ai && ls.project === aiName(ls.ai)) ? ' in ' + esc(ls.project) : ''}.</div>` : ''}
     </div>` });
 }
 
@@ -791,9 +792,11 @@ if (D.biggestDay) {
 }
 
 // 26. Value at API prices (Claude at Anthropic's prices, Codex at OpenAI's)
-if ((D.value?.usd || 0) > 0) {
+// Skipped for tiny years: a $2 bill isn't a reveal.
+if ((D.value?.usd || 0) >= 10) {
   const v = D.value, both = (v.codexUsd || 0) > 0 && (v.claudeUsd || 0) > 0;
   const who = both ? 'Claude and Codex' : (v.codexUsd || 0) > 0 ? 'Codex' : 'Claude';
+  const unpricedAis = (D.ais || []).filter(a => ['antigravity', 'kimi', 'grok', 'muse'].includes(a.key) && (a.hours >= 1 || a.prompts)).map(a => a.name);
   add({ id: 'value', theme: 'ink', dur: 9500, energy: 4, cue: 'impact', html: () => `
     ${shapes([{k:'star',x:62,y:62,w:40,c:'#FFC53D',t:30,r:180,o:.9},{k:'circle',x:-14,y:66,w:26,c:'#E2653A'}])}
     <div class="content">
@@ -804,9 +807,9 @@ if ((D.value?.usd || 0) > 0) {
         <div class="tile pop" style="--d:1s;background:${aiColor('claude')};color:${aiFg('claude')};min-height:0"><b style="font-size:8cqw">$${short(v.claudeUsd)}</b><span>Claude</span></div>
         <div class="tile pop" style="--d:1.15s;background:${aiColor('codex')};color:${aiFg('codex')};min-height:0"><b style="font-size:8cqw">$${short(v.codexUsd)}</b><span>Codex</span></div>
       </div>` : ''}
-      <div class="h3 a mt2" style="--d:1.5s">That's about $${fmt(v.perActiveDay)} for every day you showed up.</div>
+      ${v.perActiveDay >= 1 ? `<div class="h3 a mt2" style="--d:1.5s">That's about $${fmt(v.perActiveDay)} for every day you showed up.</div>` : ''}
       <div class="spacer"></div>
-      <div class="foot a" style="--d:1.9s">Estimate at today's list prices. Claude: Anthropic's per-model prices on its exact token counts. Codex: OpenAI's prices on each chat's token total, split into new, cached and output tokens the way your recent Codex logs split them.${v.unpricedTokens > 1e8 ? ` ${short(v.unpricedTokens)} tokens (automatic reviews, models with no public price) aren't priced.` : ''} Antigravity and Kimi aren't priced. On a subscription, this is not what you paid.</div>
+      <div class="foot a" style="--d:1.9s">Estimate at today's list prices.${(v.claudeUsd || 0) > 0 ? " Claude: Anthropic's per-model prices on its exact token counts." : ''}${(v.codexUsd || 0) > 0 ? " Codex: OpenAI's prices on each chat's token total, split into new, cached and output tokens the way your recent Codex logs split them." : ''}${v.unpricedTokens > 1e8 ? ` ${short(v.unpricedTokens)} tokens (automatic reviews, models with no public price) aren't priced.` : ''}${unpricedAis.length ? ` ${esc(andList(unpricedAis))} ${unpricedAis.length === 1 ? "isn't" : "aren't"} priced.` : ''} On a subscription, this is not what you paid.</div>
     </div>` });
 }
 
