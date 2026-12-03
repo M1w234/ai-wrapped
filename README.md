@@ -142,6 +142,6 @@ Claude Code deletes sessions older than 30 days by default. To keep a whole year
 
 ## Credits and license
 
-Built on [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) by Nate Herk: the story player, music engine, share card and Claude Code reader started there. This version adds the other AIs, other Macs, the lineup, month, crossover, handoff and machine slides, and the share link. The AIS logo from the original isn't included.
+Built on [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) by Nate Herk: the story player, music engine, share card and Claude Code reader started there. This version adds the other AIs, other Macs, the lineup, month, crossover, handoff and machine slides, and the share link. The AIS logo from the original isn't included. The AI logos come from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT) and belong to their companies; see [assets/logos/NOTICE.md](assets/logos/NOTICE.md).
 
 MIT. See [LICENSE](LICENSE).

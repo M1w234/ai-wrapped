@@ -71,3 +71,4 @@ Everything runs on the person's own computers. The page shows their first prompt
 - `scripts/sources/*.mjs`: one reader per AI, plus `sqlite.mjs` (read-only SQLite) and the two export readers.
 - `scripts/common.mjs`: the AI lineup and colors, genres, receipts, minute maps.
 - `assets/template.html`: the story player, music engine and share card. The data is inlined, so the output is one HTML file.
+- `assets/logos/`: each AI's logo (LobeHub Icons, MIT; trademarks of their owners). `assets/logos.json` is the same set as data; the template carries a copy.
