@@ -137,9 +137,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
 html.still *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
 html.still .paused-ind{display:none!important}
 .paused-ind{position:absolute;inset:0;display:none;place-items:center;z-index:45;pointer-events:none}
-.paused html.still *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
-html.still .paused-ind{display:none!important}
-.paused-ind{display:grid}
+.paused .paused-ind{display:grid}
 .paused-ind span{background:rgba(0,0,0,.55);color:#fff;font:700 3cqw/1 var(--mono);padding:3cqw 5cqw;border-radius:99cqw;letter-spacing:.1em}
 </style>
 </head>
