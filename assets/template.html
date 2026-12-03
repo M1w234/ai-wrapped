@@ -871,8 +871,8 @@ add({ id: 'summary', theme: 'ink', dur: 0, energy: 1, html: () => `
     <div class="swatches" id="swatches"></div>
     <div class="actions"><button id="saveBtn">Save image</button><button class="ghost" id="shareBtn">Share</button><button class="ghost" id="replayBtn">Replay</button></div>
     ${D.coverage?.partial ? `<div class="foot" style="text-align:center;margin-top:2.4cqw">Your history starts ${dateLong(D.coverage.firstDay)}. Claude Code clears old sessions after 30 days by default. Set "cleanupPeriodDays": 400 in ~/.claude/settings.json for a full year next time.</div>` : ''}
-    <div class="presented">Built on Claude Wrapped by Nate Herk</div>
-    <div class="unofficial">An unofficial fan project. Not affiliated with Anthropic, OpenAI, Google, Moonshot AI, Meta, xAI or Spotify.</div>
+    <div class="presented">AI Wrapped &#183; every AI, one story</div>
+    <div class="unofficial">Make your own at <a href="https://github.com/M1w234/ai-wrapped" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()">github.com/M1w234/ai-wrapped</a>. Forked from Nate Herk's Claude Wrapped and expanded to every AI. An unofficial fan project, not affiliated with Anthropic, OpenAI, Google, Moonshot AI, Meta, xAI or Spotify.</div>
   </div>`,
   enter(el) { Card.mount(el); } });
 
